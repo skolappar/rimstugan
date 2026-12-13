@@ -38,7 +38,7 @@ const PAR = [
   ['bil', 'pil'],
   ['tåg', 'våg'],
   ['häst', 'väst'],
-  ['kaka', 'fika']
+  ['cykel', 'nyckel']
 ];
 const ORD = {};
 PAR.forEach(([a, b]) => { ORD[a] = a; ORD[b] = b; });
@@ -452,37 +452,35 @@ const RITA = {
     ctx.strokeStyle = 'rgba(60,90,50,.55)'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.moveTo(-16, 20); ctx.lineTo(16, 20); ctx.stroke();
   },
-  kaka() {
-    ctx.fillStyle = '#e5b487';
-    rr(-34, 2, 68, 34, 6); ctx.fill();
-    ctx.fillStyle = '#f8e3c8';
-    rr(-34, 10, 68, 8, 4); ctx.fill();
-    ctx.fillStyle = '#f2f0e8';
-    rr(-34, -14, 68, 18, 7); ctx.fill();
-    ctx.fillStyle = '#f2f0e8';
-    for (let i = 0; i < 5; i++) el(-28 + i * 14, 3, 8, 8, '#f2f0e8');
-    el(0, -20, 8, 7, '#c94b48');
-    ctx.strokeStyle = '#5d8a4a'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(0, -26); ctx.lineTo(2, -34); ctx.stroke();
-    ctx.fillStyle = '#f2f0e8';
-    for (let i = 0; i < 4; i++) el(-24 + i * 16, -6, 2.6, 2.6, '#ef8064');
+  cykel() {
+    // två hjul
+    ctx.lineWidth = 5; ctx.strokeStyle = '#3a3632';
+    ctx.beginPath(); ctx.arc(-25, 16, 17, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(25, 16, 17, 0, Math.PI * 2); ctx.stroke();
+    el(-25, 16, 3, 3, '#8b939b'); el(25, 16, 3, 3, '#8b939b');
+    // ram
+    ctx.strokeStyle = '#ef8064'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-25, 16); ctx.lineTo(-2, 16); ctx.lineTo(-10, -10); ctx.closePath();
+    ctx.moveTo(-10, -10); ctx.lineTo(15, -10); ctx.lineTo(-2, 16);
+    ctx.moveTo(15, -10); ctx.lineTo(25, 16);
+    ctx.stroke();
+    // styre och sadel
+    ctx.strokeStyle = '#3a3632'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(15, -10); ctx.lineTo(12, -21); ctx.lineTo(22, -23); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(-12, -16); ctx.stroke();
+    el(-13, -18, 9, 3.6, '#3a3632');
+    // pedal
+    el(-2, 16, 4, 4, '#3a3632');
   },
-  fika() {
-    el(0, 34, 32, 7, '#e2d6c6');
-    ctx.fillStyle = '#fffaf3';
-    rr(-24, 0, 48, 34, 8); ctx.fill();
-    el(6, 18, 14, 12, '#8a5a34');
-    ctx.strokeStyle = '#fffaf3'; ctx.lineWidth = 7;
-    ctx.beginPath(); ctx.arc(26, 14, 12, -1.2, 1.2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(140,120,100,.55)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-    [0, 1].forEach(k => {
-      ctx.beginPath();
-      ctx.moveTo(-10 + k * 14, -12);
-      ctx.quadraticCurveTo(-16 + k * 14, -22, -10 + k * 14, -32);
-      ctx.stroke();
-    });
-    el(40, 30, 11, 8, '#e0b070');
-    el(40, 26, 8, 4, '#c98f4e');
+  nyckel() {
+    ctx.strokeStyle = '#d9a72e'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(-26, 2, 15, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-11, 2); ctx.lineTo(40, 2); ctx.stroke();
+    ctx.fillStyle = '#d9a72e';
+    rr(22, 2, 7, 15, 2); ctx.fill();
+    rr(32, 2, 7, 10, 2); ctx.fill();
+    el(-26, 2, 6, 6, '#f8ead0');
   }
 };
 

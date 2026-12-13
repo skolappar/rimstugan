@@ -36,7 +36,7 @@ varje par kan tryckas på och läsas upp.
 
 - Tränar: fonologisk medvetenhet — rim (Lgr22: lek med språket, sambandet ljud och bokstav).
 - Nio riktiga rimpar: sol–stol, katt–hatt, mus–hus, ko–sko, boll–troll, bil–pil, tåg–våg,
-  häst–väst, kaka–fika. Sex av dem slumpas per omgång; distraktorerna kommer alltid från andra par.
+  häst–väst, cykel–nyckel. Sex av dem slumpas per omgång; distraktorerna kommer alltid från andra par.
 - Ingen förlust: fel kort skakar vänligt, efter två försök lyser rätt kort och orden sägs ihop.
 - Röst: färdiga mp3 från Shipholm (`ljud/`), webbläsarens talsyntes som reserv.
 - Allt ritas i canvas; inga beroenden, inget CDN. `?ord=1` ritar alla ord i ett rutnät (testläge).
